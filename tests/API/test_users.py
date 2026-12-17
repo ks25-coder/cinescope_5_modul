@@ -31,7 +31,7 @@ class TestUserTests:
             super_admin.api.user_api.delete_user(user.id)
 
     @allure.title("Получение пользователя по ID и email")
-    @allure.description("Проверка получения одного пользователя по разным локаторам.")
+    @allure.description("Проверка получения одного пользователя по разным локаторам")
     def test_get_user_by_locator(self, super_admin, creation_user_data):
         with allure.step("Создать пользователя"):
             created_user_response = super_admin.api.user_api.create_user(creation_user_data).json()
@@ -59,7 +59,7 @@ class TestUserTests:
 
     @pytest.mark.slow
     @allure.title("Получение пользователя с ролью USER")
-    @allure.description("Проверка запрета доступа к получению пользователя для обычного пользователя.")
+    @allure.description("Проверка запрета доступа к получению пользователя для обычного пользователя")
     def test_get_user_by_email_common_user(self, common_user):
         with allure.step("Попытаться получить пользователя по email"):
             common_user.api.user_api.get_user(
@@ -68,7 +68,7 @@ class TestUserTests:
             )
 
     @allure.title("Проверка фикстуры test_user")
-    @allure.description("Вывод данных пользователя из фикстуры в лог.")
+    @allure.description("Вывод данных пользователя из фикстуры в лог")
     def test_check_test_user(self, test_user):
         with allure.step("Записать данные пользователя в лог"):
             logger.info("Тестовый пользователь: %s", test_user.email)
@@ -86,7 +86,7 @@ class TestUserTests:
 class TestDeleteUsers:
 
     @allure.title("Удаление нескольких пользователей")
-    @allure.description("Проверка создания, удаления и отсутствия пользователей после удаления.")
+    @allure.description("Проверка создания, удаления и отсутствия пользователей после удаления")
     def test_delete_users(self, super_admin):
         user_ids = []
 
